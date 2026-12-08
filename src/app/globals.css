@@ -136,14 +136,14 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 40;
+  z-index: 5;
   opacity: var(--noise);
   mix-blend-mode: screen;
 }
 
 @keyframes rough-edge-draw {
   0% {
-    stroke-dashoffset: 1px;
+    stroke-dashoffset: 1000;
   }
   100% {
     stroke-dashoffset: 0;
@@ -175,8 +175,8 @@ body {
 }
 
 .rough-edge-animated {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1px;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
   animation: rough-edge-draw var(--rough-draw-duration) var(--rough-draw-ease)
     var(--rough-draw-delay) both;
 }

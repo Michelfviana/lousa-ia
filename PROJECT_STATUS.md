@@ -1,0 +1,22 @@
+# Project Status — Lousa IA
+
+- **Goal:** Replicate `lousa-ia-production.up.railway.app` (Option 1: Next.js + React Flow + Rough.js + `perfect-freehand`, 3 themes, SVG noise backdrop, step-by-step reveal, freehand drawing layer, file-based lessons).
+- **Completed:**
+  - Next.js 15 App Router scaffold and shared TypeScript contracts (`src/types/lesson.ts`, `src/app/layout.tsx`, `src/app/globals.css`).
+  - Built 4 disjoint modules in parallel via `/alethe` `parallel-worktrees` (Claude Sonnet ×2 + Claude Haiku ×2, 46s wall time):
+    - `src/components/rough/` (`RoughNode`, `RoughEdge`, `seed.ts`)
+    - `src/components/draw/` (`DrawLayer` with `perfect-freehand`, `DrawToolbar` with `V/P/R/T/E`)
+    - `src/lessons/` (`mapa-das-ias.ts`, `agentes-ia.ts`, registry)
+    - `src/components/chrome/` (`AulasMenu`, `StepControls`, `NoiseBg`)
+  - Integrated `src/components/board.tsx` and `src/app/page.tsx`, cleaned all `.alethe/worktrees/`.
+  - Fixed `postcss` override (`^8.5.23`, 0 npm vulnerabilities), added `.gitleaks.toml` (ignoring `.next/` and `node_modules/`) and `eslint.config.mjs`.
+  - Fixed solid edge visibility (`pathLength={1000}` / `stroke-dasharray: 1000`), `nodesDraggable={false}`, `disableKeyboardA11y`, `.noise-bg` z-index, and `fitView` padding from browser inspection + `/alethe` `review-gate`.
+- **Verification:**
+  - `npm run build` passes (static prerender `/` 84.3 kB).
+  - `orchestration-gate .` passes 4/4 (`node:typecheck`, `node:lint`, `security:gitleaks`, `security:osv-scanner`, 0 warnings).
+  - Live app verified at `http://localhost:3133` in Orca's embedded browser.
+  - Cross-model `/alethe` `review-gate` (Claude Sonnet, `read-only`) completed: 0 Critical findings.
+- **Next Steps:**
+  - Optional v2: Add SSE live remote control (`/api/live` + `/remote` + QR code on key `C`).
+  - Optional polish: Convert freehand drawings to React Flow world coordinates (`screenToFlowPosition`) so annotations pan/zoom with the board.
+- **Blockers:** None.
