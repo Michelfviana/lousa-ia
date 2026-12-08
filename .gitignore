@@ -1,0 +1,7 @@
+node_modules/
+.next/
+out/
+.alethe/
+*.tsbuildinfo
+next-env.d.ts
+.env*.local

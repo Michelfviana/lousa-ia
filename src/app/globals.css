@@ -1,0 +1,197 @@
+@import "@xyflow/react/dist/style.css";
+
+:root {
+  color-scheme: dark;
+  --board: #070b08;
+  --chalk: #22c55e;
+  --chalk-rgb: 134 239 172;
+  --ink: var(--chalk);
+  --chalk-soft: #22c55e8c;
+  --chalk-faint: #86efac2e;
+  --text: #cfe8d4;
+  --text-dim: rgb(var(--chalk-rgb) / 0.72);
+  --dot: #86efac14;
+  --panel-rgb: 6 12 9;
+  --noise: 0.025;
+  --amber: #f59e0b;
+  --blue: #3b82f6;
+  --red: #ef4444;
+  --cat-chatbot: #2dd4bf;
+  --cat-brain: var(--chalk);
+  --cat-provider: var(--blue);
+  --cat-assistant: var(--amber);
+  --cat-group-code: var(--chalk);
+  --cat-group-personal: var(--amber);
+  --cat-tool: var(--text);
+  --cat-thesis: var(--red);
+  --cat-branch: var(--chalk);
+  --cat-tag: var(--blue);
+  --box-stroke: var(--chalk);
+  --card-title: var(--text);
+  --group-stroke: var(--chalk-soft);
+  --font-hand: var(--font-excalifont), var(--font-caveat), "Caveat", cursive;
+  --font-tech: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  --rough-draw-duration: 0.85s;
+  --rough-draw-ease: cubic-bezier(0.45, 0, 0.55, 1);
+  --rough-draw-delay: 0s;
+  --rough-arrow-duration: 0.25s;
+}
+
+[data-tema="estudio"] {
+  --board: #0a0a0a;
+  --chalk: #f0ece8;
+  --chalk-rgb: 240 236 232;
+  --ink: var(--chalk);
+  --chalk-soft: #ffffff6b;
+  --chalk-faint: #ffffff1f;
+  --text: #f0ece8;
+  --text-dim: #bcb8b4;
+  --dot: #ffffff12;
+  --panel-rgb: 12 12 12;
+  --noise: 0.032;
+  --amber: #c9a86a;
+  --blue: #8ea6c4;
+  --red: #c47c78;
+  --cat-chatbot: #9fb8b4;
+  --cat-brain: var(--chalk);
+  --cat-provider: var(--blue);
+  --cat-assistant: var(--amber);
+  --cat-group-code: var(--text-dim);
+  --cat-group-personal: var(--amber);
+  --cat-tool: var(--text-dim);
+  --cat-thesis: var(--red);
+  --cat-branch: var(--chalk);
+  --cat-tag: var(--blue);
+  --box-stroke: var(--chalk);
+  --card-title: var(--text);
+  --group-stroke: var(--chalk-soft);
+}
+
+[data-tema="readme"] {
+  --board: #0d1117;
+  --chalk: #e9ecef;
+  --chalk-rgb: 233 236 239;
+  --ink: var(--chalk);
+  --chalk-soft: #e9ecef80;
+  --chalk-faint: #e9ecef24;
+  --text: #e9ecef;
+  --text-dim: #adb5bd;
+  --dot: #e9ecef10;
+  --panel-rgb: 13 17 23;
+  --noise: 0;
+  --amber: #e8590c;
+  --blue: #1c7ed6;
+  --red: #e03131;
+  --cat-chatbot: #12b886;
+  --cat-brain: var(--chalk);
+  --cat-provider: var(--blue);
+  --cat-assistant: var(--amber);
+  --cat-group-code: var(--text-dim);
+  --cat-group-personal: var(--amber);
+  --cat-tool: var(--chalk);
+  --cat-thesis: var(--red);
+  --cat-branch: var(--chalk);
+  --cat-tag: var(--blue);
+  --box-stroke: #e9ecef;
+  --card-title: #f8f9fa;
+  --group-stroke: #e9ecef73;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--board);
+  color: var(--text);
+  font-family: var(--font-hand);
+  -webkit-font-smoothing: antialiased;
+}
+
+.board {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--board);
+}
+
+.react-flow {
+  background: transparent !important;
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+.noise-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+  opacity: var(--noise);
+  mix-blend-mode: screen;
+}
+
+@keyframes rough-edge-draw {
+  0% {
+    stroke-dashoffset: 1px;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes rough-edge-pop {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes rough-node-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.rough-node-animated {
+  animation: rough-node-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rough-edge-animated {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1px;
+  animation: rough-edge-draw var(--rough-draw-duration) var(--rough-draw-ease)
+    var(--rough-draw-delay) both;
+}
+
+.rough-edge-arrow-animated {
+  opacity: 0;
+  animation: rough-edge-pop var(--rough-arrow-duration) ease-out both;
+  animation-delay: calc(var(--rough-draw-delay) + var(--rough-draw-duration));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rough-node-animated,
+  .rough-edge-animated,
+  .rough-edge-arrow-animated {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
